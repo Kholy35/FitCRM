@@ -1,4 +1,3 @@
-# FitCRM — Simple Client Manager (Fresh Green Theme)
 
 ## Description
 FitCRM is a lightweight, frontend-only CRM web app for fitness instructors and gym owners. It provides a clean, modern, and user-friendly interface to manage client information.
@@ -16,14 +15,6 @@ This version features a fresh green theme, responsive layout, and improved butto
 - Modern, visually appealing UI
 
 ## Deployment
-Deployed using **GitHub Pages**.  
-To view locally, open `index.html` directly or run a simple Python server:
+Deployed using **GitHub Pages** by pushing the files into a created GitHub repository and going to settings, pages, then choosing main branch and then saving and waiting for the page to deploy
 
-```bash
-python -m http.server
-```
 
-Then visit http://localhost:8000 in your browser.
-
-## Author
-Developed by Essam El Kholy as part of a frontend assignment.
