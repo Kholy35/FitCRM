@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FitCRM — Simple Client Manager</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>FitCRM</h1>
+    <p class="tag">Simple Client Manager for Fitness Instructors</p>
+  </header>
+
+  <main class="container">
+    <section class="form-section card">
+      <h2>New Client</h2>
+      <form id="new-client-form" class="grid-form" onsubmit="return false;">
+        <label>Full Name
+          <input type="text" id="name" placeholder="e.g. Alex Morgan" />
+        </label>
+        <label>Age
+          <input type="number" id="age" min="0" />
+        </label>
+        <label>Gender
+          <select id="gender">
+            <option value="">Select</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Non-binary</option>
+            <option>Prefer not to say</option>
+          </select>
+        </label>
+        <label>Email
+          <input type="email" id="email" placeholder="name@example.com" />
+        </label>
+        <label>Phone
+          <input type="tel" id="phone" placeholder="+1 555-555-5555" />
+        </label>
+        <label>Fitness Goal
+          <input type="text" id="goal" placeholder="Weight Loss / Muscle Gain / General Fitness" />
+        </label>
+        <label>Membership Start Date
+          <input type="date" id="startDate" />
+        </label>
+
+        <div class="form-actions">
+          <button id="add-client" class="btn" title="Placeholder — no persistent action">Add Client</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-section card">
+      <div class="list-header">
+        <h2>Clients</h2>
+        <input id="search" placeholder="Search by name..." />
+      </div>
+      <div class="table-wrap">
+        <table id="clients-table" class="clients-table" aria-label="Client list">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Fitness Goal</th>
+              <th>Membership Start</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="clients-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+<script>
+const clients = [
+  {name:"Ava Thompson", email:"ava.t@example.com", phone:"+1 555-0101", goal:"Weight Loss", start:"2025-01-15"},
+  {name:"Liam Johnson", email:"liam.j@example.com", phone:"+1 555-0102", goal:"Muscle Gain", start:"2024-11-02"},
+  {name:"Sophia Martinez", email:"sophia.m@example.com", phone:"+1 555-0103", goal:"General Fitness", start:"2025-03-22"},
+  {name:"Noah Brown", email:"noah.b@example.com", phone:"+1 555-0104", goal:"Weight Loss", start:"2024-08-09"},
+  {name:"Isabella Davis", email:"isabella.d@example.com", phone:"+1 555-0105", goal:"Flexibility", start:"2025-06-01"},
+  {name:"Mason Miller", email:"mason.m@example.com", phone:"+1 555-0106", goal:"Muscle Gain", start:"2024-12-12"},
+  {name:"Mia Wilson", email:"mia.w@example.com", phone:"+1 555-0107", goal:"General Fitness", start:"2025-02-05"},
+  {name:"Ethan Moore", email:"ethan.m@example.com", phone:"+1 555-0108", goal:"Weight Loss", start:"2024-09-17"},
+  {name:"Olivia Taylor", email:"olivia.t@example.com", phone:"+1 555-0109", goal:"Endurance", start:"2025-04-10"},
+  {name:"Lucas Anderson", email:"lucas.a@example.com", phone:"+1 555-0110", goal:"Muscle Gain", start:"2025-07-30"}
+];
+
+const tbody = document.getElementById('clients-body');
+const search = document.getElementById('search');
+
+function renderRows(filter="") {
+  tbody.innerHTML = '';
+  const q = filter.trim().toLowerCase();
+  const visible = clients.filter(c => c.name.toLowerCase().includes(q));
+  visible.forEach(c => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${c.name}</td>
+      <td><a href="mailto:${c.email}">${c.email}</a></td>
+      <td><a href="tel:${c.phone}">${c.phone}</a></td>
+      <td>${c.goal}</td>
+      <td>${c.start}</td>
+      <td class="actions">
+        <button class="small-btn" title="Edit (placeholder)">Edit</button>
+        <button class="small-btn danger" title="Delete (placeholder)">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  if(visible.length === 0) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td colspan="6" class="empty">No clients found.</td>`;
+    tbody.appendChild(tr);
+  }
+}
+
+search.addEventListener('input', (e) => renderRows(e.target.value));
+renderRows();
+
+document.getElementById('add-client').addEventListener('click', (e) => {
+  e.preventDefault();
+  alert('This button is for UI demonstration only (no backend functionality).');
+});
+</script>
+</body>
+</html>
